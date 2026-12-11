@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At side zero the finite index sets are empty. The unique empty matrix equals zero and therefore fails the nonzero condition.",
+      "clause": "binary-nonzero-matrix",
+      "conclusion": "A matrix satisfying this part of the definition has binary entries and contains at least one entry equal to one.",
+      "definitions": "The two finite index types give the row and column sets of the square matrix, and integers modulo two represent the entries zero and one.",
+      "dependencies": "The predicate uses finite index types, matrices, modular arithmetic, and the zero matrix from Mathlib.",
+      "hypotheses": "The manuscript explicitly requires a nonzero matrix. Matrix inequality with the zero matrix imposes exactly this restriction.",
+      "nonvacuity": "The paper gives a nullspace matrix of side four and reports a composite witness of side sixty-two. Both exemplify the binary nonzero requirement.",
+      "quantifiers": "The matrix is a witness at an associated size, and each of its entries takes one of two values.",
+      "scope_and_credit": "Klostermeyer recalls the rectangular definition on page one. The associated sizes in his infinitude question are all square.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Only indices in the finite row and column types are enumerated. Successor equalities on their natural values give ordinary adjacency at an edge.",
+      "clause": "closed-neighborhood-evenness",
+      "conclusion": "The sum vanishes modulo two exactly when the integer count of ones in the closed rectilinear neighborhood is even.",
+      "definitions": "The row-equality branch selects the current entry and immediate horizontal neighbors. The column-equality branch selects the immediate vertical neighbors.",
+      "dependencies": "The code sums over finite indices and uses the additive structure of integers modulo two. It directly expresses the page-one definition.",
+      "hypotheses": "The matrix entries are binary residues. The current cell occurs once in the finite sum, and positions outside the selected neighborhood contribute zero.",
+      "nonvacuity": "The sample matrix in Table One is nonzero and satisfies these parity checks, so they permit nonzero witnesses.",
+      "quantifiers": "The universal quantifiers check every valid pair of row and column indices in each witness matrix.",
+      "scope_and_credit": "The paper specifies the entry together with its rectilinear neighbors. Its boundary convention treats undefined entries as zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty indices supply neither a row nor a column and the empty matrix also fails the nonzero test. A nonzero one-entry matrix has no zero row or column.",
+      "clause": "composite-matrix",
+      "conclusion": "The predicate holds exactly when an associated nullspace matrix has at least one all-zero row or at least one all-zero column.",
+      "definitions": "For a row witness every column entry is zero, and for a column witness every row entry is zero. The two possibilities are joined by inclusive disjunction.",
+      "dependencies": "This predicate reuses the same nullspace matrix check and the same square dimensions used for ordinary square existence.",
+      "hypotheses": "The witness is a nullspace matrix of the square size associated to the integer, with the nonzero and closed-neighborhood conditions still in force.",
+      "nonvacuity": "Klostermeyer constructs a composite square matrix of side sixty-two from a rectangular witness and its reflections with zero separators.",
+      "quantifiers": "One existential matrix witnesses nullspace membership and also supplies either an existential row or an existential column.",
+      "scope_and_credit": "Composite describes the zero rows or columns of a particular nullspace matrix. The definition is stated by Klostermeyer at the start of Section Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The explicit positivity guard excludes zero. The candidate one fails the square existence condition because the side-zero matrix is zero.",
+      "clause": "nullspace-prime",
+      "conclusion": "A candidate is nullspace-prime precisely when it has a square witness at its own size and no square witness at the size of any positive proper divisor.",
+      "definitions": "The positive candidate must admit a nullspace matrix of side one less than itself. The excluded sizes are likewise one less than each positive proper divisor.",
+      "dependencies": "The existence check uses the square matrix clause at lines thirteen and fourteen for the candidate and for every proper divisor.",
+      "hypotheses": "Positive proper divisorship is precisely the conjunction of positivity, strict inequality and divisibility expressed by the three antecedents.",
+      "nonvacuity": "The paper lists examples of nullspace-primes, including sixty-three, so the divisor minimality requirement admits witnesses.",
+      "quantifiers": "For each natural candidate, all positive divisors strictly smaller than the candidate are tested. The manuscript uses the letter d for the variable called m in the paper and Lean.",
+      "scope_and_credit": "The divisor-based definition is the one stated in Section Two. It concerns nullspace matrices indexed by the integer and its divisors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When no nullspace matrix exists, the positive existence condition fails even if composite existence also fails. The side-zero case therefore supplies no super nullspace-prime.",
+      "clause": "super-nullspace-prime",
+      "conclusion": "A positive integer is super nullspace-prime exactly when a nullspace matrix exists at its size and every nullspace matrix of that size lacks an all-zero row and an all-zero column.",
+      "definitions": "Super nullspace-primality conjoins positive size parameter, ordinary square existence, and the absence of a composite witness at that same associated size.",
+      "dependencies": "The definition depends on both the ordinary square existence clause and the composite matrix clause, with ordinary existence explicitly retained.",
+      "hypotheses": "The definition assumes the positive integer domain. The witness for ordinary existence and the potential composite witnesses use the same ambient matrix size.",
+      "nonvacuity": "Sixty-three demonstrates the difference between ordinary existence and the universal exclusion of composite witnesses.",
+      "quantifiers": "For each positive natural candidate, ordinary square existence is existential. The negated composite-existence condition excludes every potential composite witness.",
+      "scope_and_credit": "Klostermeyer states this definition immediately after the proof of Theorem Five. The formal definition preserves both of his conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero fails positivity and one has no square witness. A finite set of examples is compatible with either answer to the infinitude question.",
+      "clause": "infinitude",
+      "conclusion": "The goal in the affirmative direction states that infinitely many positive integers satisfy both conditions, so its negation addresses the same question in the negative direction.",
+      "definitions": "The set predicate combines nullspace-primality with negation of super nullspace-primality at the same candidate. On this domain the negation is equivalent to composite existence.",
+      "dependencies": "Membership uses the two preceding definitions, and infinitude is the Mathlib set predicate. The target assumes no theorem from the paper.",
+      "hypotheses": "The two membership conditions are imposed on each counted integer. The proposition has no further premise about the proposed classification in Question Three.",
+      "nonvacuity": "Klostermeyer gives sixty-three as one member of the intersection. The proof that the full nullspace-prime set is infinite does not decide this subset.",
+      "quantifiers": "Infinitude is asserted of a set of natural numbers. Membership requires positivity from nullspace-primality and counts distinct numerical candidates.",
+      "scope_and_credit": "William F. Klostermeyer explicitly asks this infinitude question in the paragraph after Question Three. The same paper separately poses the classification and the polynomial conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "65cb98f6c1afd6f6429a06672464acb72d1cfd308247092e61f12bddf85d396d",
+  "repository": "lean4human/L4H-20261211-213041-4F23-InfinitelyManyNullspacePrimesWithCompositeMatrices",
+  "reviewer_operation": "site-review-a5o-MVZg0rbhfmZSVx553CecgLbiRal9P3dRRWZjqF8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README preserves the question and each definition used by its membership test. The six anchored clauses account for binary nonzero entries, closed rectilinear parity, composite existence, the positive proper-divisor test, the two conditions for super nullspace-primality, and infinitude of the intersection. Pages one through four of the fixed Klostermeyer preprint supply these clauses, and each is matched to its occurrence in the frozen target.",
+  "source_digest": "0a264f7f75e652f2b46a977a18d8f4fcd6bf3448b6707aa461f35a8404feebbc",
+  "target_id": "proposition"
+}

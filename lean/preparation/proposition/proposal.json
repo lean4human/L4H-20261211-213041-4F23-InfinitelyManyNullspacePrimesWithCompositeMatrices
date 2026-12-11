@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A nullspace matrix is a nonzero $r\\times c$ matrix with entries in $\\{0,1\\}$.",
+      "id": "binary-nonzero-matrix",
+      "lean_fragment": "  let isNullspaceMatrix := fun (side : ℕ) (a : Matrix (Fin side) (Fin side) (ZMod 2)) =>\n    a ≠ 0 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At each position, the sum of its entry and those of its horizontal and vertical neighbors within the matrix is even.",
+      "id": "closed-neighborhood-evenness",
+      "lean_fragment": "      ∀ i j : Fin side,\n        Finset.sum (Finset.univ : Finset (Fin side)) (fun r =>\n          Finset.sum (Finset.univ : Finset (Fin side)) (fun c =>\n            if (r = i ∧ (c = j ∨ c.val + 1 = j.val ∨ j.val + 1 = c.val)) ∨\n               (c = j ∧ (r.val + 1 = i.val ∨ i.val + 1 = r.val))\n            then a r c\n            else 0)) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A nullspace matrix is composite if it has at least one all-zero row or at least one all-zero column.",
+      "id": "composite-matrix",
+      "lean_fragment": "  let hasCompositeNullspaceMatrix := fun (n : ℕ) =>\n    ∃ a : Matrix (Fin (n - 1)) (Fin (n - 1)) (ZMod 2),\n      isNullspaceMatrix (n - 1) a ∧\n        ((∃ i : Fin (n - 1), ∀ j : Fin (n - 1), a i j = 0) ∨\n         (∃ j : Fin (n - 1), ∀ i : Fin (n - 1), a i j = 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A positive integer $n$ is nullspace-prime if an $(n-1)\\times(n-1)$ nullspace matrix exists and no $(d-1)\\times(d-1)$ nullspace matrix exists for any positive divisor $d<n$ of $n$.",
+      "id": "nullspace-prime",
+      "lean_fragment": "  let isNullspacePrime := fun (n : ℕ) =>\n    0 < n ∧ hasNullspaceMatrix n ∧\n      ∀ m : ℕ, 0 < m → m < n → m ∣ n → ¬ hasNullspaceMatrix m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A positive integer $n$ is super nullspace-prime if an $(n-1)\\times(n-1)$ nullspace matrix exists and no composite nullspace matrix of that size exists.",
+      "id": "super-nullspace-prime",
+      "lean_fragment": "  let isSuperNullspacePrime := fun (n : ℕ) =>\n    0 < n ∧ hasNullspaceMatrix n ∧ ¬ hasCompositeNullspaceMatrix n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Are there infinitely many positive integers $n$ that are nullspace-prime and fail to be super nullspace-prime?",
+      "id": "infinitude",
+      "lean_fragment": "  Set.Infinite { n : ℕ | isNullspacePrime n ∧ ¬ isSuperNullspacePrime n }",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5ee10afb0b31c98350b118f9194ec83c85c50eeb",
+  "reading": {
+    "en": {
+      "contribution": "This proposition captures the separate question about the infinitude of nullspace-primes whose associated square size admits a composite nullspace matrix.",
+      "credit": "William F. Klostermeyer posed this question and exhibited sixty-three as a member of the class. He credits Hunziker, Machiavelo, and Park with the earlier proof that the full set of nullspace-primes is infinite.",
+      "motivation": "Nullspace-primality compares square sizes connected by divisibility. Super nullspace-primality also excludes matrices with a zero row or column at the associated size. The two notions already differ at sixty-three, which motivates asking how often the difference occurs.",
+      "statement": "Are there infinitely many positive integers $n$ that are nullspace-prime and fail to be super nullspace-prime?",
+      "title": "Infinitude of non-super nullspace-primes"
+    },
+    "zh": {
+      "contribution": "这条命题刻画论文单独提出的无穷性问题，询问容许对应大小的合成零空间矩阵的零空间素数是否有无穷多个。",
+      "credit": "威廉·克洛斯特迈耶提出这一问题，并给出六十三属于该类的例子。他将全体零空间素数有无穷多个的早期证明归功于亨齐克、马希亚韦洛和朴。",
+      "motivation": "零空间素性比较由整除关系联系起来的方阵尺寸，超零空间素性还排除对应大小中带全零行或全零列的零空间矩阵。六十三体现了这两种性质的差异，引出了这种差异是否出现无穷多次的问题。",
+      "statement": "是否存在无穷多个正整数 $n$，使得 $n$ 是零空间素数且不是超零空间素数？",
+      "title": "不是超零空间素数的零空间素数有无穷多个吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-213041-4F23-InfinitelyManyNullspacePrimesWithCompositeMatrices",
+  "review_scope": {
+    "boundary_cases": "Matrices with zero side length cannot be nonzero. The finite indices omit neighbors outside the matrix and use natural successor equalities for adjacency.",
+    "correspondence": {
+      "conclusion": "The set of nullspace-primes that fail super nullspace-primality is infinite.",
+      "correspondence": "Finite square indices give the associated dimensions, arithmetic modulo two gives evenness, and the final set contains exactly the integers satisfying the two conditions of the paper.",
+      "definitions": "The frozen manuscript retains the nonzero binary matrix, closed rectilinear neighborhood evenness, the zero row or column criterion, and both size-indexed notions of primality.",
+      "hypotheses": "The candidate is a positive integer. Nullspace-primality requires square existence at its associated size and excludes square existence for all positive proper divisors.",
+      "reviewer": "site-review-a5o-MVZg0rbhfmZSVx553CecgLbiRal9P3dRRWZjqF8",
+      "scope": "The target addresses the independent infinitude paragraph on page four. Question Three concerns a classification, and Conjecture Two concerns formal polynomials.",
+      "source_statement": "Klostermeyer asks in the unnumbered paragraph immediately after Question Three whether infinitely many nullspace-primes fail to be super nullspace-prime."
+    },
+    "dependencies": "The proposition imports Mathlib and defines both primality predicates directly. It uses no historical claim or proof from a separate conjecture as an assumption.",
+    "domains": "Candidates and divisors are positive integers, represented by naturals with explicit positivity. Only square instances of the paper’s rectangular matrix definition occur in the target.",
+    "nonvacuity": "The paper gives sixty-three as an example, using a square of side sixty-two formed from rectangular witnesses. This shows membership in the class and leaves its infinitude open in the cited version.",
+    "preparer": "site-publication-5ee10afb0b31c98350b118f9194ec83c85c50eeb",
+    "reviewer": "site-review-a5o-MVZg0rbhfmZSVx553CecgLbiRal9P3dRRWZjqF8",
+    "source_sha256": "0a264f7f75e652f2b46a977a18d8f4fcd6bf3448b6707aa461f35a8404feebbc",
+    "target_digest": "4e30c8802ac20bfb645df81e8cc3186d278a2c2793794a5f859ef51c35564f00"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "William F. Klostermeyer"
+    ],
+    "locator": "Section Two, page four, the paragraph immediately after Question Three.",
+    "path": "README.md",
+    "prior_credit": "William F. Klostermeyer posed the infinitude question and gave an example of a member of the class in Section Two. The paper attributes the infinitude theorem for all nullspace-primes to M. Hunziker, A. Machiavelo, and J. Park.",
+    "revision": "5ee10afb0b31c98350b118f9194ec83c85c50eeb",
+    "sha256": "0a264f7f75e652f2b46a977a18d8f4fcd6bf3448b6707aa461f35a8404feebbc"
+  },
+  "source_digest": "0a264f7f75e652f2b46a977a18d8f4fcd6bf3448b6707aa461f35a8404feebbc",
+  "sources": {
+    "README.md": {
+      "sha256": "0a264f7f75e652f2b46a977a18d8f4fcd6bf3448b6707aa461f35a8404feebbc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let isNullspaceMatrix := fun (side : ℕ) (a : Matrix (Fin side) (Fin side) (ZMod 2)) =>\n    a ≠ 0 ∧\n      ∀ i j : Fin side,\n        Finset.sum (Finset.univ : Finset (Fin side)) (fun r =>\n          Finset.sum (Finset.univ : Finset (Fin side)) (fun c =>\n            if (r = i ∧ (c = j ∨ c.val + 1 = j.val ∨ j.val + 1 = c.val)) ∨\n               (c = j ∧ (r.val + 1 = i.val ∨ i.val + 1 = r.val))\n            then a r c\n            else 0)) = 0\n  let hasNullspaceMatrix := fun (n : ℕ) =>\n    ∃ a : Matrix (Fin (n - 1)) (Fin (n - 1)) (ZMod 2), isNullspaceMatrix (n - 1) a\n  let hasCompositeNullspaceMatrix := fun (n : ℕ) =>\n    ∃ a : Matrix (Fin (n - 1)) (Fin (n - 1)) (ZMod 2),\n      isNullspaceMatrix (n - 1) a ∧\n        ((∃ i : Fin (n - 1), ∀ j : Fin (n - 1), a i j = 0) ∨\n         (∃ j : Fin (n - 1), ∀ i : Fin (n - 1), a i j = 0))\n  let isNullspacePrime := fun (n : ℕ) =>\n    0 < n ∧ hasNullspaceMatrix n ∧\n      ∀ m : ℕ, 0 < m → m < n → m ∣ n → ¬ hasNullspaceMatrix m\n  let isSuperNullspacePrime := fun (n : ℕ) =>\n    0 < n ∧ hasNullspaceMatrix n ∧ ¬ hasCompositeNullspaceMatrix n\n  Set.Infinite { n : ℕ | isNullspacePrime n ∧ ¬ isSuperNullspacePrime n }\n",
+    "state": "preparing",
+    "target_digest": "4e30c8802ac20bfb645df81e8cc3186d278a2c2793794a5f859ef51c35564f00"
+  },
+  "target_id": "proposition"
+}
