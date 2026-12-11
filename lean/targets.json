@@ -24,6 +24,30 @@
           "value": "本题问，在零空间素数中，存在对应大小的合成零空间矩阵者是否有无穷多个。"
         }
       },
+      "review": {
+        "boundary_cases": "Matrices with zero side length cannot be nonzero. The finite indices omit neighbors outside the matrix and use natural successor equalities for adjacency.",
+        "correspondence": {
+          "conclusion": "The set of nullspace-primes that fail super nullspace-primality is infinite.",
+          "correspondence": "Finite square indices give the associated dimensions, arithmetic modulo two gives evenness, and the final set contains exactly the integers satisfying the two conditions of the paper.",
+          "definitions": "The frozen manuscript retains the nonzero binary matrix, closed rectilinear neighborhood evenness, the zero row or column criterion, and both size-indexed notions of primality.",
+          "hypotheses": "The candidate is a positive integer. Nullspace-primality requires square existence at its associated size and excludes square existence for all positive proper divisors.",
+          "reviewer": "site-review-a5o-MVZg0rbhfmZSVx553CecgLbiRal9P3dRRWZjqF8",
+          "scope": "The target addresses the independent infinitude paragraph on page four. Question Three concerns a classification, and Conjecture Two concerns formal polynomials.",
+          "source_statement": "Klostermeyer asks in the unnumbered paragraph immediately after Question Three whether infinitely many nullspace-primes fail to be super nullspace-prime."
+        },
+        "dependencies": "The proposition imports Mathlib and defines both primality predicates directly. It uses no historical claim or proof from a separate conjecture as an assumption.",
+        "domains": "Candidates and divisors are positive integers, represented by naturals with explicit positivity. Only square instances of the paper’s rectangular matrix definition occur in the target.",
+        "evidence": {
+          "audit_sha256": "541de21964c7aae155d1f0b360e773366b702b50758dca148cabc7288d724cf7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "65cb98f6c1afd6f6429a06672464acb72d1cfd308247092e61f12bddf85d396d"
+        },
+        "nonvacuity": "The paper gives sixty-three as an example, using a square of side sixty-two formed from rectangular witnesses. This shows membership in the class and leaves its infinitude open in the cited version.",
+        "preparer": "site-publication-5ee10afb0b31c98350b118f9194ec83c85c50eeb",
+        "reviewer": "site-review-a5o-MVZg0rbhfmZSVx553CecgLbiRal9P3dRRWZjqF8",
+        "source_sha256": "0a264f7f75e652f2b46a977a18d8f4fcd6bf3448b6707aa461f35a8404feebbc",
+        "target_digest": "4e30c8802ac20bfb645df81e8cc3186d278a2c2793794a5f859ef51c35564f00"
+      },
       "source": {
         "authors": [
           "William F. Klostermeyer"
@@ -34,7 +58,7 @@
         "revision": "5ee10afb0b31c98350b118f9194ec83c85c50eeb",
         "sha256": "0a264f7f75e652f2b46a977a18d8f4fcd6bf3448b6707aa461f35a8404feebbc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4e30c8802ac20bfb645df81e8cc3186d278a2c2793794a5f859ef51c35564f00"
     }
   }
