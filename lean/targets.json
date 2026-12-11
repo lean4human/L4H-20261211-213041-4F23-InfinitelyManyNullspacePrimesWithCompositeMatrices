@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-213041-4F23-InfinitelyManyNullspacePrimesWithCompositeMatrices",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Are there infinitely many positive integers $n$ that are nullspace-prime and fail to be super nullspace-prime?",
+          "title": "Infinitude of non-super nullspace-primes",
+          "value": "The question asks whether the class of nullspace-primes admitting a composite nullspace matrix of the associated square size is infinite."
+        },
+        "zh": {
+          "statement": "是否存在无穷多个正整数 $n$，使得 $n$ 是零空间素数且不是超零空间素数？",
+          "title": "不是超零空间素数的零空间素数有无穷多个吗？",
+          "value": "本题问，在零空间素数中，存在对应大小的合成零空间矩阵者是否有无穷多个。"
+        }
+      },
+      "source": {
+        "authors": [
+          "William F. Klostermeyer"
+        ],
+        "locator": "Section Two, page four, the paragraph immediately after Question Three.",
+        "path": "README.md",
+        "prior_credit": "William F. Klostermeyer posed the infinitude question and gave an example of a member of the class in Section Two. The paper attributes the infinitude theorem for all nullspace-primes to M. Hunziker, A. Machiavelo, and J. Park.",
+        "revision": "5ee10afb0b31c98350b118f9194ec83c85c50eeb",
+        "sha256": "0a264f7f75e652f2b46a977a18d8f4fcd6bf3448b6707aa461f35a8404feebbc"
+      },
+      "state": "preparing",
+      "target_digest": "4e30c8802ac20bfb645df81e8cc3186d278a2c2793794a5f859ef51c35564f00"
+    }
+  }
 }
